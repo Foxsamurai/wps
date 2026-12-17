@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "wps",
+  "version": "1.0.0",
+  "name": "Waypoints",
+  "description": "Shared waypoints for everyone, no op needed.",
+  "environment": "*",
+  "entrypoints": { "main": ["wps.Waypoints"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "fabric-api": "*", "java": ">=25" }
+}
