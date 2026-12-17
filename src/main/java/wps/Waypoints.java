@@ -10,7 +10,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +31,13 @@ public class Waypoints implements ModInitializer {
     public void onInitialize() {
         SuggestionProvider<CommandSourceStack> names = (ctx, builder) -> {
             try {
-                return SharedSuggestionProvider.suggest(load(ctx.getSource()).keySet(), builder);
+                for (String name : load(ctx.getSource()).keySet()) {
+    if (name.toLowerCase().startsWith(builder.getRemainingLowerCase())) {
+        builder.suggest(name);
+    }
+}
+return builder.buildFuture();
+
             } catch (IOException e) {
                 return builder.buildFuture();
             }
